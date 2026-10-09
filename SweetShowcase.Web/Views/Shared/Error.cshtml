@@ -1,0 +1,40 @@
+@model ErrorViewModel
+@{
+    var statusCode = ViewBag.StatusCode as int?;
+    var title = statusCode == 404 ? "Sayfa Bulunamadı" : "Bir Hata Oluştu";
+    var message = statusCode == 404 
+        ? "Görünüşe göre bu sayfa fırında fazla yanmış veya hiç yapılmamış... Ana sayfaya dönerek taptaze lezzetlerimize göz atabilirsiniz."
+        : "İşleminiz sırasında beklenmedik bir hata oluştu. Lütfen daha sonra tekrar deneyin.";
+    ViewData["Title"] = title;
+}
+
+<div class="bg-cream min-h-[70vh] flex items-center justify-center py-16 px-4">
+    <div class="max-w-xl w-full bg-white rounded-3xl shadow-xl overflow-hidden text-center p-10 md:p-16 border border-rose/10">
+        <div class="w-24 h-24 bg-rose/10 rounded-full flex items-center justify-center mx-auto mb-8 text-rose">
+            @if (statusCode == 404)
+            {
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                </svg>
+            }
+            else
+            {
+                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            }
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl font-heading text-espresso font-bold mb-4">@title</h1>
+        @if(statusCode.HasValue)
+        {
+            <div class="text-rose font-bold text-xl mb-6">Hata Kodu: @statusCode</div>
+        }
+        
+        <p class="text-espresso/70 text-lg font-body mb-10 leading-relaxed">@message</p>
+        
+        <a asp-controller="Home" asp-action="Index" class="inline-block bg-rose text-white hover:bg-rose/90 font-bold py-4 px-10 rounded-full transition-transform transform hover:-translate-y-1 hover:shadow-lg">
+            Ana Sayfaya Dön
+        </a>
+    </div>
+</div>

@@ -1,0 +1,87 @@
+@model SweetShowcase.Web.Models.Entities.HeroSection
+
+@{
+    ViewData["Title"] = "Ana Sayfa Karşılama (Hero)";
+}
+
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Ana Sayfa Karşılama Bölümü</h1>
+    <p class="text-gray-600 mt-1">Sitenizin ana sayfasındaki en üst büyük görseli ve yazıları buradan yönetebilirsiniz.</p>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded shadow-sm" role="alert">
+        <p>@TempData["SuccessMessage"]</p>
+    </div>
+}
+
+<div class="bg-white rounded-lg shadow overflow-hidden max-w-3xl">
+    <form asp-action="Edit" method="post" enctype="multipart/form-data" class="p-6">
+        <div asp-validation-summary="ModelOnly" class="text-red-600 mb-4 text-sm"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="BackgroundImageUrl" />
+        <input type="hidden" asp-for="MobileBackgroundImageUrl" />
+
+        <div class="space-y-6">
+            <div>
+                <label asp-for="Title" class="block text-sm font-medium text-gray-700 mb-1">Ana Başlık</label>
+                <input asp-for="Title" class="w-full rounded-md border-gray-300 shadow-sm focus:border-rose focus:ring-rose" />
+                <span asp-validation-for="Title" class="text-red-600 text-xs mt-1 block"></span>
+            </div>
+
+            <div>
+                <label asp-for="Subtitle" class="block text-sm font-medium text-gray-700 mb-1">Alt Başlık (Açıklama)</label>
+                <textarea asp-for="Subtitle" rows="3" class="w-full rounded-md border-gray-300 shadow-sm focus:border-rose focus:ring-rose"></textarea>
+                <span asp-validation-for="Subtitle" class="text-red-600 text-xs mt-1 block"></span>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Arkaplan Görseli Seç (Masaüstü)</label>
+                <input type="file" name="backgroundImage" accept="image/*" class="w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm focus:border-rose focus:ring-rose" />
+                @if (!string.IsNullOrEmpty(Model.BackgroundImageUrl))
+                {
+                    <div class="mt-3">
+                        <p class="text-xs text-gray-500 mb-1">Mevcut Masaüstü Görseli:</p>
+                        <img src="@Model.BackgroundImageUrl" alt="Önizleme" class="h-32 rounded-md shadow-sm border border-gray-200 object-cover" />
+                    </div>
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Mobil Görsel Yükle (Dikey)</label>
+                <input type="file" name="mobileBackgroundImage" accept="image/*" class="w-full px-3 py-2 rounded-md border border-gray-300 shadow-sm focus:border-rose focus:ring-rose" />
+                @if (!string.IsNullOrEmpty(Model.MobileBackgroundImageUrl))
+                {
+                    <div class="mt-3">
+                        <p class="text-xs text-gray-500 mb-1">Mevcut Mobil Görseli:</p>
+                        <img src="@Model.MobileBackgroundImageUrl" alt="Önizleme" class="h-32 rounded-md shadow-sm border border-gray-200 object-cover" />
+                    </div>
+                }
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label asp-for="CtaText" class="block text-sm font-medium text-gray-700 mb-1">Buton Yazısı</label>
+                    <input asp-for="CtaText" class="w-full rounded-md border-gray-300 shadow-sm focus:border-rose focus:ring-rose" placeholder="Örn: Tatlılarımızı Keşfedin" />
+                    <span asp-validation-for="CtaText" class="text-red-600 text-xs mt-1 block"></span>
+                </div>
+                <div>
+                    <label asp-for="CtaLink" class="block text-sm font-medium text-gray-700 mb-1">Buton Linki</label>
+                    <input asp-for="CtaLink" class="w-full rounded-md border-gray-300 shadow-sm focus:border-rose focus:ring-rose" placeholder="Örn: /Sweets" />
+                    <span asp-validation-for="CtaLink" class="text-red-600 text-xs mt-1 block"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end border-t mt-8 pt-4">
+            <button type="submit" class="px-6 py-2 bg-rose text-white rounded-md hover:bg-rose/90 transition-colors font-medium text-lg">
+                Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Paneli</title>
+    <link rel="icon" type="image/jpeg" href="~/favicon.jpg" />
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="bg-gray-100 font-sans antialiased text-gray-800 flex h-screen overflow-hidden" x-data="{ sidebarOpen: window.innerWidth >= 768 }">
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <!-- Sidebar -->
+        <aside class="bg-espresso text-cream w-64 flex-shrink-0 flex flex-col transition-all duration-300" :class="{ '-ml-64': !sidebarOpen }">
+            <div class="h-16 flex items-center justify-center border-b border-white/10">
+                <span class="text-xl font-heading font-bold text-rose">Parisienne Admin</span>
+            </div>
+            <nav class="flex-1 py-4 space-y-1 px-2 overflow-y-auto">
+                <a asp-controller="Dashboard" asp-action="Index" class="flex items-center px-4 py-3 text-cream/80 hover:bg-white/10 hover:text-white rounded-xl transition-all duration-300 transform hover:translate-x-1">
+                    <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a>
+                <a asp-controller="Sweets" asp-action="Index" class="flex items-center px-4 py-3 text-cream/80 hover:bg-white/10 hover:text-white rounded-xl transition-all duration-300 transform hover:translate-x-1">
+                    <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    Tatlı Yönetimi
+                </a>
+                <a asp-controller="Categories" asp-action="Index" class="flex items-center px-4 py-3 text-cream/80 hover:bg-white/10 hover:text-white rounded-xl transition-all duration-300 transform hover:translate-x-1">
+                    <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                    Kategoriler
+                </a>
+                <a asp-controller="HeroSection" asp-action="Edit" class="flex items-center px-4 py-3 text-cream/80 hover:bg-white/10 hover:text-white rounded-xl transition-all duration-300 transform hover:translate-x-1">
+                    <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Hero (Manşet)
+                </a>
+                <a asp-controller="AboutSection" asp-action="Edit" class="flex items-center px-4 py-3 text-cream/80 hover:bg-white/10 hover:text-white rounded-xl transition-all duration-300 transform hover:translate-x-1">
+                    <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Hakkımızda
+                </a>
+                <a asp-controller="SiteSettings" asp-action="Edit" class="flex items-center px-4 py-3 text-cream/80 hover:bg-white/10 hover:text-white rounded-xl transition-all duration-300 transform hover:translate-x-1">
+                    <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Site Ayarları
+                </a>
+            </nav>
+            <div class="p-4 border-t border-white/10">
+                <a asp-controller="Auth" asp-action="Logout" class="flex items-center justify-center w-full px-4 py-2 text-sm font-medium text-white bg-rose/80 hover:bg-rose rounded-md transition-colors">
+                    Çıkış Yap
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col min-w-0 bg-gray-50">
+            <!-- Header -->
+            <header class="bg-white shadow-sm h-16 flex items-center px-4 justify-between">
+                <button @@click="sidebarOpen = !sidebarOpen" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="flex items-center space-x-4">
+                    <a href="/" target="_blank" class="text-sm text-rose hover:text-rose/80 font-medium flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        Siteye Git
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="flex-1 p-6 overflow-y-auto">
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <!-- Login Layout -->
+        <div class="flex-1 bg-cream flex items-center justify-center">
+            @RenderBody()
+        </div>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,29 @@
+@model SweetShowcase.Web.Models.Entities.AboutSection
+@{
+    ViewData["Title"] = "Hakkımızda";
+}
+
+<div class="bg-cream min-h-screen py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+
+            
+            <div class="p-8 sm:p-12">
+                <div class="text-center mb-10">
+                    <h1 class="text-4xl md:text-5xl font-heading text-espresso font-bold mb-4">@(Model?.Title ?? "Hikayemiz")</h1>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="prose prose-lg prose-rose max-w-none text-espresso/80 font-body leading-relaxed">
+                    @Html.Raw(Model?.Content?.Replace("\n", "<br/>") ?? "Henüz içerik eklenmedi.")
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <a asp-controller="Sweets" asp-action="Index" class="inline-block border-2 border-rose text-rose hover:bg-rose hover:text-white font-semibold py-3 px-8 rounded-full transition-colors">
+                        Tatlılarımızı Keşfedin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
